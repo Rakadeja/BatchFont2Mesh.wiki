@@ -1,6 +1,6 @@
 # Troubleshooting and FAQ
 
-This page lists solutions to common issues that may arise while using the BatchFont2Mesh (BF2M) addon.
+This page lists solutions to common issues and known limitations in the current version of the BatchFont2Mesh (BF2M) addon.
 
 ### The Golden Rule of Debugging
 
@@ -32,3 +32,16 @@ The **Blender System Console** (`Window -> Toggle System Console`) is your most 
 -   **A:** This can sometimes happen with very complex or poorly designed fonts.
     -   Try adjusting the `Bevel Depth`. A large bevel on a font with fine details can cause self-intersection.
     -   Ensure the `Remove Doubles` option is checked, as it can help clean up minor issues.
+
+---
+
+### Known Issues & Work-In-Progress Features
+
+**Q: Why don't any of the Post-Processing options (Mark Sharp, Vertex Groups, etc.) work?**
+-   **A:** This is a known issue. The entire suite of post-processing toggles (`Mark Sharp`, `Vertex Groups`, `Multi-Material`, and `Vertex Colors`) are currently placeholders in the UI for features that are still in development. They do not have any effect on the final generated meshes yet. This also means the `Bevel Material` slot is not currently functional.
+
+**Q: The `Translation` and `Rotation` properties don't update the live preview. Is this a bug?**
+-   **A:** Yes, this is a known limitation. The live preview object's transforms are set when it is first created but do not currently update in real-time like the geometry settings do. The transform values you set *will* be correctly applied to the final meshes when you click `Generate Meshes`.
+
+**Q: The `Merge Distance` value is cut off in the UI.**
+-   **A:** This is a minor visual glitch in the UI. While the number is truncated, the property is still functioning correctly. The default value is set to `0.0001`.
