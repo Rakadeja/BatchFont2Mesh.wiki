@@ -11,7 +11,7 @@ The **Blender System Console** (`Window -> Toggle System Console`) is your most 
 ### Common Issues
 
 **Q: The addon fails to enable, showing a `RuntimeError` in the console.**
--   **A:** This can happen if a previous installation attempt failed partway. The most reliable solution is to restart Blender. If the problem persists, manually locate Blender's addon directory and delete the `BatchFont2Mesh` folder, then restart Blender and try the installation again.
+-   **A:** This can happen if a previous installation attempt failed partway. The most reliable solution is to restart Blender. If the problem persists, manually locate Blender's addon directory, delete the `BatchFont2Mesh` folder, then restart Blender and try the installation again.
 
 **Q: The addon panel shows a "Dependencies Missing!" error.**
 -   **A:** This is the most common issue for first-time users. It means the required `freetype-py` library could not be installed. Follow these steps:
@@ -28,20 +28,21 @@ The **Blender System Console** (`Window -> Toggle System Console`) is your most 
 **Q: The "Generate Meshes" button is greyed out.**
 -   **A:** This is by design. The `Generate Meshes` operator is only available after you have successfully loaded a font using the `Prepare Font` button.
 
-**Q: The generated meshes have strange artifacts or broken geometry.**
--   **A:** This can sometimes happen with very complex or poorly designed fonts.
-    -   Try adjusting the `Bevel Depth`. A large bevel on a font with fine details can cause self-intersection.
-    -   Ensure the `Remove Doubles` option is checked, as it can help clean up minor issues.
-
 ---
 
 ### Known Issues & Work-In-Progress Features
 
-**Q: Why don't any of the Post-Processing options (Mark Sharp, Vertex Groups, etc.) work?**
--   **A:** This is a known issue. The entire suite of post-processing toggles (`Mark Sharp`, `Vertex Groups`, `Multi-Material`, and `Vertex Colors`) are currently placeholders in the UI for features that are still in development. They do not have any effect on the final generated meshes yet. This also means the `Bevel Material` slot is not currently functional.
+This is a list of known bugs and features that are present in the UI but are not yet fully functional. You can track the progress of these issues on our GitHub issue tracker.
 
-**Q: The `Translation` and `Rotation` properties don't update the live preview. Is this a bug?**
--   **A:** Yes, this is a known limitation. The live preview object's transforms are set when it is first created but do not currently update in real-time like the geometry settings do. The transform values you set *will* be correctly applied to the final meshes when you click `Generate Meshes`.
+-   **Post-Processing Options are Not Implemented:** The entire suite of post-processing toggles (`Mark Sharp`, `Vertex Groups`, `Multi-Material`, and `Vertex Colors`) are currently placeholders and do not have any effect on the final generated meshes. This also means the `Bevel Material` slot is not currently functional.
+    -   **Track this issue: [#1](https://github.com/Rakadeja/BatchFont2Mesh/issues/1)**
 
-**Q: The `Merge Distance` value is cut off in the UI.**
--   **A:** This is a minor visual glitch in the UI. While the number is truncated, the property is still functioning correctly. The default value is set to `0.0001`.
+-   **Live Transform Preview is Unintuitive:** The live preview object's transforms do not update in a clear or predictable way when using the `Translation` and `Rotation` properties. The final transforms *are* applied correctly during generation.
+    -   **Track this issue: [#4](https://github.com/Rakadeja/BatchFont2Mesh/issues/4)**
+
+-   **Geometric Artifacts with Certain Fonts:** Some font files can produce severe visual artifacts (like sharp spikes) on beveled edges. This appears to be an issue with how Blender interprets malformed font data, and is currently under investigation. An example of a problematic font is provided below.
+    -   **Track this issue: [#7](https://github.com/Rakadeja/BatchFont2Mesh/issues/7)**
+    -   **Example File:** [bf2m_lithograph_artefact_issue.zip](https://github.com/user-attachments/files/22245482/bf2m_lithograph_artefact_issue.zip)
+
+-   **Minor UI Glitches:**
+    -   The `Merge Distance` value is visually truncated in the UI, but it functions correctly with its default value of `0.0001`.
